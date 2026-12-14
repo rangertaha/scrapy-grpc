@@ -39,6 +39,9 @@ docs = [
     "myst-parser>=5,<6",
 ]
 
+[project.scripts]
+scrapy-grpc = "scrapy_grpc.client:main"
+
 [project.urls]
 Homepage = "https://github.com/rangertaha/scrapy-grpc"
 Documentation = "https://rangertaha.github.io/scrapy-grpc/"
@@ -58,6 +61,7 @@ dev = [
     "ruff>=0.17",
     "types-grpcio>=1.85",
     "types-protobuf>=7.35",
+    "pytest-timeout>=2.4",
 ]
 
 [tool.hatch.version]
@@ -92,6 +96,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+timeout = 60
 filterwarnings = ["error::DeprecationWarning"]
 
 [tool.coverage.run]
