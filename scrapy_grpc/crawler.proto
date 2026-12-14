@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package scrapy_grpc;
+
+import "google/protobuf/struct.proto";
+
+// Controls the crawler of a running Scrapy process.
+service Crawler {
+  // Returns the crawler stats.
+  rpc GetStats(GetStatsRequest) returns (Stats);
+
+  // Returns the state of the execution engine.
+  rpc GetEngineStatus(GetEngineStatusRequest) returns (EngineStatus);
+
+  // Pauses the engine. Requests already in progress still finish.
+  rpc Pause(PauseRequest) returns (EngineStatus);
+
+  // Unpauses the engine.
+  rpc Unpause(UnpauseRequest) returns (EngineStatus);
+
+  // Starts closing the spider and returns without waiting for it to close.
+  rpc CloseSpider(CloseSpiderRequest) returns (CloseSpiderResponse);
+
+  // Streams items as they are scraped, until the engine stops or the
+  // client cancels the call.
+  rpc StreamItems(StreamItemsRequest) returns (stream Item);
+}
+
+message GetStatsRequest {}
+
+message Stats {
+  google.protobuf.Struct values = 1;
+}
+
+message GetEngineStatusRequest {}
+
+message EngineStatus {
+  string spider = 1;
+  bool running = 2;
+  bool paused = 3;
+  bool idle = 4;
+  // Seconds since the engine started.
+  double uptime = 5;
+  // Requests being downloaded.
+  int32 downloading = 6;
+  // Requests waiting in the scheduler.
+  int32 scheduled = 7;
+  // Responses being processed by the spider and item pipelines.
+  int32 scraping = 8;
+}
+
+message PauseRequest {}
+
+message UnpauseRequest {}
+
+message CloseSpiderRequest {
+  // Close reason recorded in the stats as finish_reason. Defaults to
+  // "cancelled".
+  string reason = 1;
+}
+
+message CloseSpiderResponse {}
+
+message StreamItemsRequest {}
+
+message Item {
+  google.protobuf.Struct fields = 1;
+}
