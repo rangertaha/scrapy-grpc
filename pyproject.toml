@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "scrapy-grpc"
 dynamic = ["version"]
 description = "Scrapy extension to control spiders using gRPC"
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE.txt"]
@@ -77,7 +77,7 @@ include = [
     "/docs",
     "/scripts",
     "/CHANGELOG.md",
-    "/README.rst",
+    "/README.md",
     "/LICENSE.txt",
 ]
 exclude = ["/docs/_build"]
