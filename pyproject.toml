@@ -1,16 +1,16 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "scrapy-grpc"
-version = "1.0.1"
+dynamic = ["version"]
 description = "Scrapy extension to control spiders using gRPC"
 readme = "README.rst"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE.txt"]
-authors = [{ name = "rangertaha" }]
+authors = [{ name = "Rangertaha", email = "rangertaha@gmail.com" }]
 keywords = ["scrapy", "grpc", "crawler", "spider"]
 classifiers = [
     "Framework :: Scrapy",
@@ -20,21 +20,93 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Internet :: WWW/HTTP",
+    "Typing :: Typed",
 ]
 dependencies = [
-    "Scrapy>=2.16",
-    "grpcio>=1.81",
+    "Scrapy>=2.20",
+    "grpcio>=1.86",
+    "protobuf>=7.37",
+]
+
+[project.optional-dependencies]
+docs = [
+    "sphinx>=9,<10",
+    "furo>=2025.12.19",
+    "myst-parser>=5,<6",
 ]
 
 [project.urls]
 Homepage = "https://github.com/rangertaha/scrapy-grpc"
+Documentation = "https://rangertaha.github.io/scrapy-grpc/"
 Repository = "https://github.com/rangertaha/scrapy-grpc"
 Issues = "https://github.com/rangertaha/scrapy-grpc/issues"
+Changelog = "https://github.com/rangertaha/scrapy-grpc/blob/master/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "scrapy-grpc[docs]",
+    "grpcio-tools>=1.86",
+    "mypy>=2.4",
+    "mypy-protobuf>=5.1",
+    "pip-audit>=2.10",
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "ruff>=0.17",
+    "types-grpcio>=1.85",
+    "types-protobuf>=7.35",
+]
+
+[tool.hatch.version]
+path = "scrapy_grpc/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["scrapy_grpc"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/scrapy_grpc",
+    "/tests",
+    "/docs",
+    "/scripts",
+    "/CHANGELOG.md",
+    "/README.rst",
+    "/LICENSE.txt",
+]
+exclude = ["/docs/_build"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = ["scrapy_grpc/*_pb2*.py", "scrapy_grpc/*_pb2*.pyi"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/spider.py" = ["RUF012"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["scrapy_grpc"]
+omit = ["scrapy_grpc/*_pb2*.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.mypy]
+files = ["scrapy_grpc", "tests"]
+python_version = "3.12"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["scrapy_grpc.crawler_pb2", "scrapy_grpc.crawler_pb2_grpc"]
+ignore_errors = true

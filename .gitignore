@@ -99,3 +99,12 @@ ENV/
 
 # mypy
 .mypy_cache/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Plans
+plans/
+PLAN.md
+*.plan.md
