@@ -19,7 +19,6 @@ class WebService:
 
         crawler.signals.connect(self.start_listening, signals.engine_started)
         crawler.signals.connect(self.stop_listening, signals.engine_stopped)
-        crawler.signals.connect(self.item_scraped, signal=signals.item_scraped)
 
     @classmethod
     def from_crawler(cls, crawler):
@@ -30,6 +29,3 @@ class WebService:
 
     def stop_listening(self):
         logger.debug('Stop listening')
-
-    def item_scraped(self, item, spider):
-        logger.info("scraped %s items", item)
